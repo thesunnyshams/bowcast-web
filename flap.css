@@ -1,0 +1,248 @@
+/*
+ * Bowcast: the departures board.
+ *
+ * Shared tokens and components for the 2026-12 reskin. The world is a Solari
+ * split-flap board hung in front of a real sky: black anodized housing, flap
+ * tiles split across the middle, warm off-white lettering, and colored status
+ * flaps that carry the chance band. Color lives in the photographs and in the
+ * status flaps, nowhere else.
+ *
+ * Loaded by the landing page on its own, and by the map after styles.css and
+ * theme.css so these tokens win over the old almanac palette.
+ */
+
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/big-shoulders-display-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/public-sans-latin.woff2") format("woff2");
+}
+
+/* `:root[data-theme]` outranks theme.css's dark and light blocks, so the board
+   reads the same whichever theme a returning visitor saved. */
+:root,
+:root[data-theme] {
+  color-scheme: dark;
+
+  --hall:      #0b0c0e;   /* the station hall, page ground */
+  --housing:   #131416;   /* board housing */
+  --flap-top:  #26272b;   /* upper flap half */
+  --flap-bot:  #1d1e21;   /* lower flap half, a step darker */
+  --split:     #070708;   /* the hinge line */
+  --rail:      #2b2c30;   /* rules between rows */
+  --chalk:     #efeae0;   /* flap lettering */
+  --chalk-2:   #c9c4ba;   /* body on dark */
+  --dim:       #9a968e;   /* secondary text, 6:1 on --hall */
+
+  /* Status flaps, enamel colors. Text on each is chosen for contrast. */
+  --st-none:   #2a2b2f;   --st-none-ink:  #9a968e;
+  --st-slim:   #2d5fa6;   --st-slim-ink:  #f4f1ea;
+  --st-fair:   #17845a;   --st-fair-ink:  #f4f1ea;
+  --st-good:   #f2c230;   --st-good-ink:  #141414;
+  --st-strong: #e04a2c;   --st-strong-ink:#fff8f2;
+
+  --signal:    #f2c230;   /* the one action color: Solari yellow */
+
+  --board-font: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --text-font:  "Public Sans", system-ui, -apple-system, sans-serif;
+
+  --ease-flap: cubic-bezier(.3, 0, .2, 1);
+
+  /* The old token names the map and the gauges still read. */
+  --font: var(--text-font);
+  --display: var(--board-font);
+  --sans: var(--text-font);
+  --paper: var(--hall);
+  --paper-2: var(--housing);
+  --plaque: var(--housing);
+  --line: var(--rail);
+  --line-soft: var(--rail);
+  --ink: var(--chalk);
+  --ink-soft: var(--chalk-2);
+  --muted: var(--dim);
+  --accent: var(--signal);
+  --violet: var(--st-slim);
+  --teal: var(--st-fair);
+  --amber: var(--st-good);
+  --red: var(--st-strong);
+  --color-none: #4a4b50;
+  --color-low: var(--st-slim);
+  --color-moderate: var(--st-fair);
+  --color-good: var(--st-good);
+  --color-high: var(--st-strong);
+  --text-none: var(--dim);
+  --text-low: #8fb4ec;
+  --text-moderate: #5fd0a0;
+  --text-good: #f5cd52;
+  --text-high: #ff8a6e;
+  --s0: var(--hall);
+  --s1: var(--housing);
+  --s2: var(--housing);
+  --s3: var(--flap-top);
+  --hair: rgba(239, 234, 224, .08);
+}
+
+html { background: var(--hall); }
+::selection { background: var(--signal); color: #141414; }
+
+/* ── The flap ─────────────────────────────────────────────── */
+/* One tile. Characters (times, numbers) get one tile each; destinations get a
+   single wide tile, the way real boards printed whole city names on one flap. */
+.flap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: .74em;
+  height: 1.32em;
+  padding: 0 .08em;
+  border-radius: .09em;
+  background: linear-gradient(to bottom, var(--flap-top) 0 50%, var(--flap-bot) 50% 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 1px 0 rgba(0, 0, 0, .6);
+  color: var(--chalk);
+  font-family: var(--board-font);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.flap::after {               /* the hinge */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: calc(50% - .5px);
+  height: 1px;
+  background: rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
+.flap.wide { justify-content: flex-start; padding: 0 .34em; min-width: 0; }
+.flap.wide::after { background: rgba(0, 0, 0, .35); }
+.flap.wide > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Status flaps carry the band color. */
+.flap.st-unlikely { --ft: var(--st-none); background: linear-gradient(to bottom, var(--st-none) 0 50%, #232427 50% 100%); color: var(--st-none-ink); }
+.flap.st-slim     { --ft: var(--st-slim); background: linear-gradient(to bottom, var(--st-slim) 0 50%, #28558f 50% 100%); color: var(--st-slim-ink); }
+.flap.st-fair     { --ft: var(--st-fair); background: linear-gradient(to bottom, var(--st-fair) 0 50%, #13744e 50% 100%); color: var(--st-fair-ink); }
+.flap.st-good     { --ft: var(--st-good); background: linear-gradient(to bottom, var(--st-good) 0 50%, #e2b324 50% 100%); color: var(--st-good-ink); }
+.flap.st-strong   { --ft: var(--st-strong); background: linear-gradient(to bottom, var(--st-strong) 0 50%, #cc4026 50% 100%); color: var(--st-strong-ink); }
+
+/* The fold: the upper half drops over the hinge as a new character lands. */
+.flap.is-flipping::before,
+.flap.is-flipping-b::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 50%;
+  background: var(--ft, var(--flap-top));
+  transform-origin: 50% 100%;
+  animation: flap-fold 90ms var(--ease-flap) forwards;
+  z-index: 1;
+}
+/* Two identical keyframe sets under different names: alternating them is what
+   restarts the fold on every step without forcing a reflow. */
+.flap.is-flipping-b::before { animation-name: flap-fold-b; }
+/* The end frame is fully transparent, so a finished fold can never leave
+   the upper half covered, whatever the tile size or the renderer does with a
+   plane seen exactly edge-on. Perspective scales with the tile. */
+@keyframes flap-fold {
+  from { transform: perspective(4em) rotateX(0deg); filter: brightness(1.25); opacity: 1; }
+  85%  { opacity: 1; }
+  to   { transform: perspective(4em) rotateX(-88deg); filter: brightness(.6); opacity: 0; }
+}
+@keyframes flap-fold-b {
+  from { transform: perspective(4em) rotateX(0deg); filter: brightness(1.25); opacity: 1; }
+  85%  { opacity: 1; }
+  to   { transform: perspective(4em) rotateX(-88deg); filter: brightness(.6); opacity: 0; }
+}
+
+/* A word set as a run of tiles. */
+.flaps { display: inline-flex; gap: .06em; }
+
+/* ── Board housing ────────────────────────────────────────── */
+.board {
+  background: var(--housing);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    inset 0 0 0 1px rgba(0, 0, 0, .7),
+    0 30px 60px -30px rgba(0, 0, 0, .9);
+  color: var(--chalk);
+}
+
+/* ── Keys (buttons) ───────────────────────────────────────── */
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 4px;
+  border: 0;
+  font-family: var(--board-font);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.key-signal {
+  background: var(--signal);
+  color: #141414;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .22);
+}
+.key-signal:hover { background: #ffd447; }
+.key-plain {
+  background: transparent;
+  color: var(--chalk);
+  box-shadow: inset 0 0 0 1.5px rgba(239, 234, 224, .45);
+}
+.key-plain:hover { box-shadow: inset 0 0 0 1.5px var(--chalk); }
+.key:active { transform: translateY(1px); }
+.key:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap.is-flipping::before, .flap.is-flipping-b::before { animation: none; }
+  .key { transition: none; }
+}
+
+/* The App Store prompt (install-prompt.js injects its own styles, so these
+   use body-level selectors to outrank them). */
+body .bc-install-card { border-radius: 6px; border: 0; background: var(--housing); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 0 0 1px #000, 0 24px 48px -20px #000; }
+body .bc-install-mark { display: none; }
+body .bc-install-title { font-family: var(--board-font); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; color: var(--chalk); }
+body .bc-install-btn { font-family: var(--board-font); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; min-height: 44px; }
+body .bc-install-primary { background: var(--signal); border-color: var(--signal); color: #141414; }
+body .bc-install-close { border-radius: 4px; }
+
+/* ── Wordmark and main nav, shared by every page ─────────── */
+.mark { display: inline-flex; text-decoration: none; font-size: 1.3rem; }
+.mark .flap { min-width: .78em; }
+.nav { display: flex; gap: .25rem; flex-wrap: wrap; justify-content: flex-end; }
+.nav a {
+  font-family: var(--board-font); font-weight: 700; font-size: 1.1rem;
+  letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  color: var(--chalk); padding: .55rem .7rem; border-radius: 4px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+}
+.nav a:hover { background: rgba(11, 12, 14, .55); color: var(--signal); }
+.nav a[aria-current="page"] { color: var(--signal); }
+@media (max-width: 640px) {
+  .mark { font-size: 1.05rem; }
+  .nav a { font-size: 1rem; padding: .5rem .45rem; }
+  .nav .opt { display: none; }
+}

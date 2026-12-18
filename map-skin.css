@@ -1,0 +1,151 @@
+/* Bowcast map: the departures-board skin. Loaded after styles.css, theme.css
+   and flap.css. Overrides look only; every id and behavior stays app.js's. */
+
+:root, :root[data-theme] { --mono: var(--board-font); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ── Header: the board's top rail ────────────────────────── */
+#app-header { background: var(--housing); border-bottom: 1px solid #000; box-shadow: 0 1px 0 rgba(255, 255, 255, .04); }
+.brand-home { text-decoration: none; }
+.brand-flaps { font-size: 1.25rem; }
+.theme-mini, .theme-toggle { display: none !important; }
+
+.view-switch { border: 0; border-radius: 4px; background: var(--hall); box-shadow: inset 0 0 0 1px var(--rail); }
+.view-switch::before { border-radius: 3px !important; background: var(--signal) !important; }
+.view-switch .seg {
+  font-family: var(--board-font); font-weight: 800; font-size: 1.02rem;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--chalk-2);
+}
+.view-switch .seg[aria-current="page"] { color: #141414; }
+
+#header-right > button, #secondary-controls > button {
+  border-radius: 4px; border: 0; background: var(--hall);
+  box-shadow: inset 0 0 0 1px var(--rail); color: var(--chalk);
+}
+#header-right > button:hover, #secondary-controls > button:hover { box-shadow: inset 0 0 0 1px var(--chalk-2); background: var(--hall); }
+#updated-text { font-family: var(--board-font); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-size: .95rem; }
+
+#outlook-banner { background: var(--hall); border-bottom: 1px solid #000; color: var(--chalk); font-family: var(--text-font); }
+
+/* ── Map tiles: night hall, not sepia paper ───────────────── */
+.leaflet-container { background: var(--hall); font-family: var(--text-font); }
+:root .leaflet-tile, :root[data-theme] .leaflet-tile {
+  filter: invert(1) hue-rotate(185deg) brightness(.82) contrast(.92) saturate(.25);
+}
+.leaflet-control-zoom a { background: var(--housing) !important; color: var(--chalk) !important; border-color: #000 !important; }
+
+/* ── Markers: one tile per reading ────────────────────────── */
+.flap-pin { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.flap-pin .pin-read { font-size: 15px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .7)); }
+.flap-pin.pin-big .pin-read { font-size: 20px; }
+.flap-pin .flap { min-width: .7em; }
+.flap-pin.on .pin-read, .flap-pin.pin-home .pin-read { outline: 2px solid var(--chalk); outline-offset: 2px; border-radius: 3px; }
+.flap-pin .pin-name {
+  font-family: var(--board-font); font-weight: 700; font-size: 12px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--chalk); text-shadow: 0 1px 4px #000, 0 0 2px #000;
+}
+.flap-pin.pin-home .pin-name, .flap-pin.on .pin-name { opacity: 1; }
+
+/* ── Reading panel ────────────────────────────────────────── */
+#detail-panel { background: linear-gradient(90deg, rgba(11, 12, 14, .97) 0%, rgba(11, 12, 14, .93) 70%, rgba(11, 12, 14, 0) 100%); }
+#dp-place { font-family: var(--board-font); font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: .95; }
+.dp-coords { font-family: var(--board-font); letter-spacing: .1em; color: var(--dim); }
+.dp-gauge { font-size: 3.4rem; margin: .9rem 0 .35rem; max-width: none; height: auto; }
+.dp-gauge .flaps { gap: .05em; }
+.dp-gauge .flap::after { background: var(--split); }
+.dp-read { margin-top: .25rem; }
+.dp-read .dp-value {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.dp-read .dp-level {
+  font-family: var(--board-font); font-weight: 800; font-size: 1.2rem;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.dp-kind, .dp-fact-k { font-family: var(--board-font); font-weight: 700; letter-spacing: .12em; color: var(--dim); }
+.dp-fact-v { font-family: var(--board-font); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; color: var(--chalk); }
+.dp-fact-note { font-family: var(--text-font); color: var(--chalk-2); }
+.dp-legend { font-family: var(--board-font); letter-spacing: .1em; }
+.dp-legend .sw { border-radius: 2px; }
+
+/* ── Day bar: a row of board tiles ────────────────────────── */
+#day-bar { background: var(--housing); border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 0 0 1px #000, 0 20px 40px -20px #000; }
+.day-tab { border-radius: 3px; font-family: var(--board-font); }
+.day-tab[aria-pressed="true"], .day-tab.active, .day-tab[aria-selected="true"] {
+  background: linear-gradient(to bottom, var(--flap-top) 0 50%, var(--flap-bot) 50% 100%);
+}
+.day-tab-weekday { font-family: var(--board-font); font-weight: 700; letter-spacing: .1em; }
+
+/* ── Popups and panels ────────────────────────────────────── */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--housing) !important; color: var(--chalk-2); box-shadow: inset 0 0 0 1px #000, 0 24px 48px -20px #000 !important; border-radius: 6px !important; }
+#location-panel, #alert-panel { background: var(--housing); border-radius: 6px; box-shadow: inset 0 0 0 1px #000, 0 24px 48px -20px #000; }
+#use-gps-btn, #alert-enable-btn, #gate-gps-btn {
+  background: var(--signal) !important; color: #141414 !important; border: 0 !important; border-radius: 4px !important;
+  font-family: var(--board-font); font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+}
+#location-search { background: var(--hall); color: var(--chalk); border: 1px solid var(--rail); border-radius: 4px; }
+#location-search:focus { outline: 2px solid var(--signal); outline-offset: 1px; }
+
+/* ── First run: a strip, never a wall ─────────────────────── */
+#first-run {
+  position: fixed; z-index: 900;
+  bottom: calc(118px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 1rem;
+  width: max-content; max-width: calc(100vw - 24px);
+  padding: .6rem .6rem .6rem 1rem;
+  background: var(--housing); color: var(--chalk-2); border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 0 0 1px #000, 0 24px 48px -20px #000;
+  font-size: .95rem;
+}
+#first-run[hidden] { display: none; }
+#first-run strong { color: var(--chalk); font-weight: 600; }
+.first-run-actions { display: flex; gap: .5rem; flex-shrink: 0; }
+#first-run .key { min-height: 44px; font-size: 1rem; padding: 0 .9rem; }
+/* With the reading panel on the left, center the strip over the map itself. */
+@media (min-width: 761px) {
+  body:has(#detail-panel:not([hidden])) #first-run { left: calc(372px + (100vw - 372px) / 2); max-width: calc(100vw - 372px - 24px); }
+}
+
+/* Reports and alerts belong to the reader's own sky. */
+body.provisional .sighting-copy,
+body.provisional .sight-btn,
+body.provisional .sighting-status,
+body.provisional .sighting-actions { display: none !important; }
+
+/* Gate (only when the live board is unreachable) */
+#location-gate .gate-inner { background: var(--housing); border-radius: 6px; box-shadow: inset 0 0 0 1px #000, 0 30px 60px -20px #000; }
+#gate-title { font-family: var(--board-font); font-weight: 800; text-transform: uppercase; }
+
+@media (max-width: 720px) {
+  .brand-flaps { font-size: 1rem; }
+  #first-run {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    flex-direction: column; align-items: stretch; gap: .6rem; width: calc(100vw - 24px);
+    padding: .8rem;
+  }
+  .first-run-actions .key { flex: 1; }
+  .dp-gauge { font-size: 2.6rem; }
+}
+
+/* Labels above headings are dropped; the heading says it. A live dot that
+   pulses forever is decoration, so it holds still. */
+.map-popover-eyebrow { display: none; }
+.live-dot { animation: none !important; }
+#error-banner button { background: var(--hall); color: var(--chalk); border: 1px solid var(--rail); border-radius: 4px; }
+#error-banner button:hover { background: var(--signal); color: #141414; border-color: var(--signal); }
+
+/* Mobile legend (Leaflet control): status flaps, not little arcs. */
+#legend { background: var(--housing); border: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px #000, 0 16px 32px -16px #000; color: var(--chalk-2); }
+#legend :is(h2, h3) { font-family: var(--board-font); font-size: .8rem; letter-spacing: .12em; color: var(--dim); }
+.legend-swatch { border-radius: 2px; border-bottom: 0; width: 14px; height: 12px; }
+
+/* The heading names the place; the strip says why it is shown. No label above it. */
+.dp-eyebrow { display: none; }
+#first-run-read { color: var(--chalk); font-weight: 600; }
+/* On phones the first-run strip is the explanation; the legend steps aside
+   until the reader has a place of their own. */
+@media (max-width: 760px) { body.provisional #legend { display: none; } }

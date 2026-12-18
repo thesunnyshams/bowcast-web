@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rainbow forecast and predictor, worldwide · Bowcast</title>
+  <meta name="description" content="Bowcast predicts hourly rainbow conditions anywhere on Earth: it estimates when sunlit rain may align, and ranks the cities most likely to see one now." />
+  <link rel="canonical" href="https://bowcast.app/" />
+  <meta property="og:title" content="Bowcast: a forecast for rainbows" />
+  <meta property="og:description" content="The estimated hourly chance of a rainbow, anywhere on Earth, and which way to face." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bowcast.app/" />
+  <meta property="og:site_name" content="Bowcast" />
+  <meta property="og:image" content="https://bowcast.app/icons/bowcast-social-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bowcast rainbow forecast" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <meta name="apple-itunes-app" content="app-id=6805224715" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preload" href="fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="img/grimming-2400.webp" as="image" type="image/webp" media="(min-width: 961px)" />
+  <link rel="preload" href="img/grimming-1200.webp" as="image" type="image/webp" media="(max-width: 960px)" />
+  <link rel="stylesheet" href="flap.css" />
+  <link rel="stylesheet" href="home.css" />
+  <script src="/install-prompt.js" defer></script>
+  <script src="/analytics.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bowcast.app/#organization","name":"Bowcast","url":"https://bowcast.app/","logo":{"@type":"ImageObject","url":"https://bowcast.app/icons/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://bowcast.app/#website","url":"https://bowcast.app/","name":"Bowcast","description":"A worldwide hourly rainbow forecast and predictor.","publisher":{"@id":"https://bowcast.app/#organization"}},{"@type":"WebApplication","@id":"https://bowcast.app/#app","name":"Bowcast","url":"https://bowcast.app/","applicationCategory":"WeatherApplication","operatingSystem":"Web","description":"Bowcast predicts when and where sunlit rain may align for a rainbow.","publisher":{"@id":"https://bowcast.app/#organization"}},{"@type":"MobileApplication","@id":"https://bowcast.app/#ios","name":"Bowcast: Rainbow Forecast","url":"https://apps.apple.com/app/bowcast-rainbow-forecast/id6805224715","installUrl":"https://apps.apple.com/app/bowcast-rainbow-forecast/id6805224715","applicationCategory":"WeatherApplication","operatingSystem":"iOS 16.4 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Know when to look, and which way to face. A rainbow forecast for iPhone with background alerts at a threshold you choose.","publisher":{"@id":"https://bowcast.app/#organization"}}]}</script>
+</head>
+<body>
+<!--
+THESIS: Rainbows posted like departures: place, local time, chance now, best hour later, and which way to face, on a split-flap board hung in front of a real sky. Refuses the forecast-app hero with a phone mockup, a stat strip and icon cards.
+OWN-WORLD: Solari board. Black anodized housing, flap tiles split by a hinge line, warm off-white Big Shoulders lettering, enamel status flaps (blue, green, signal yellow, red) for the chance bands, Solari-yellow keys. Public Sans for reading. Color lives only in the photographs and the status flaps.
+STORY: A visitor sees a real rainbow, reads that Bowcast forecasts them anywhere, watches the live board clack into the best chances on Earth right now, learns to read one row, and opens the map for their own sky.
+FIRST VIEWPORT: Full-bleed Grimming rainbow photo. Bottom left: headline, one sentence, Open the map (yellow key) and the iPhone app. Bottom right: the live board, six rows.
+FORM: Departures Board, position 6 of 7, seed key 6e7a2ab4.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Bowcast home"><span class="flaps" aria-hidden="true"><span class="flap">B</span><span class="flap">O</span><span class="flap">W</span><span class="flap">C</span><span class="flap">A</span><span class="flap">S</span><span class="flap">T</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="map/">Map</a>
+      <a href="now/">Now</a>
+      <a class="opt" href="rainbow-forecast/">Cities</a>
+      <a class="opt" href="science/">Science</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <picture class="hero-photo">
+      <source media="(max-width: 960px)" srcset="img/grimming-1200.webp" type="image/webp" />
+      <source srcset="img/grimming-2400.webp" type="image/webp" />
+      <img src="img/grimming-1600.jpg" width="1600" height="1109" fetchpriority="high" decoding="async" alt="A full rainbow over the Grimming massif in Austria, dark storm cloud above and the peak lit by low sun." />
+    </picture>
+    <p class="credit">Grimming, Austria. Photo: Zdeněk Macháček</p>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Rainbow forecast for anywhere on Earth</h1>
+        <p>Bowcast checks whether sun and rain will line up where you are, hour by hour for the next seven days, and tells you which way to face.</p>
+        <div class="cta">
+          <a class="key key-signal" href="map/">Open the map</a>
+          <a class="key key-plain" href="https://apps.apple.com/app/bowcast-rainbow-forecast/id6805224715" rel="noopener">iPhone app</a>
+        </div>
+      </div>
+
+      <section class="board departures" aria-labelledby="board-title">
+        <div class="board-head">
+          <h2 class="board-title" id="board-title">Best chances now</h2>
+          <span class="board-clock"><span class="tz">UTC</span><span id="clock"></span></span>
+        </div>
+        <div class="board-cols" aria-hidden="true">
+          <span>Local</span><span>Place</span><span>Now</span><span>Later</span><span>Look</span>
+        </div>
+        <ol class="rows" id="rows"></ol>
+        <div class="board-foot">
+          <span id="board-note" role="status">Loading the live board.</span>
+          <a href="now/">All cities</a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="read-title">
+    <div class="wrap read-grid">
+      <div>
+        <h2 id="read-title">How to read the board</h2>
+        <p class="lead">A rainbow needs three things at once: rain on one side of the sky, sun on the other, and the sun low enough. Every row checks all three for one place, like this example from Hilo.</p>
+        <div class="board sample" aria-hidden="true">
+          <div class="row">
+            <span class="local"><span class="flaps"><span class="flap">1</span><span class="flap">5</span><span class="flap">:</span><span class="flap">4</span><span class="flap">0</span></span></span>
+            <span class="place"><span class="flap wide"><span>Hilo</span></span><span class="country">Hawaii, United States</span><span class="later-line">Later 49% at 4-5 PM</span></span>
+            <span class="now"><span class="flaps"><span class="flap st-good">3</span><span class="flap st-good">1</span><span class="flap st-good">%</span></span></span>
+            <span class="later"><span class="flap wide"><span>49% 4-5 PM</span></span></span>
+            <span class="look"><span class="flap wide"><span>Face E</span></span></span>
+          </div>
+        </div>
+        <ul class="notes">
+          <li><b>Now</b><span>The share of 40 forecast runs that put sunlit rain in the right place this hour. 31% means about 12 of the 40 agree.</span></li>
+          <li><b>Later</b><span>The best hour still ahead today, and its chance.</span></li>
+          <li><b>Look</b><span>Where the bow would stand: opposite the sun. Shown only while the sun is below 42 degrees. Any higher and the bow sits below the horizon.</span></li>
+          <li><b>Color</b><span>The band the chance falls in.
+            <span class="bands" aria-hidden="true"><span class="flap wide st-slim"><span>Slim 1-9</span></span><span class="flap wide st-fair"><span>Fair 10-24</span></span><span class="flap wide st-good"><span>Good 25-44</span></span><span class="flap wide st-strong"><span>Strong 45+</span></span></span></span></li>
+        </ul>
+        <p class="caveat">These are model estimates, not calibrated odds. Sunlit rain in the forecast does not guarantee a visible bow. <a href="science/">How the forecast works</a></p>
+      </div>
+      <figure class="read-photo">
+        <img src="img/mountain-night-1600.webp" width="1600" height="1034" loading="lazy" decoding="async" alt="One leg of a bright rainbow dropping into a dark mountain ridge under heavy cloud." />
+        <figcaption>Low sun behind the camera, rain over the ridge. Photo: Austin Schmid</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section app" aria-labelledby="app-title">
+    <div class="wrap app-grid">
+      <div>
+        <h2 id="app-title">Alerts while it's closed</h2>
+        <p class="lead">Bowcast for iPhone runs the same forecast as this site, and adds what a browser tab can't.</p>
+        <ul class="points">
+          <li><b>Background alerts</b>Pick a threshold from 5% to 95%. When your place crosses it, the alert says how likely, when, and which way to face.</li>
+          <li><b>Follows you, if you let it</b>Open it somewhere new and it offers, once, to move your forecast there. It never asks for background location.</li>
+          <li><b>Reports that wait for signal</b>Seen or not seen, filed anonymously with coordinates rounded to about a kilometre, sent when you're back online.</li>
+        </ul>
+        <div class="cta">
+          <a class="key key-signal" href="https://apps.apple.com/app/bowcast-rainbow-forecast/id6805224715" rel="noopener">Get it on the App Store</a>
+          <span class="facts">Free. No account. iOS 16.4 or later.</span>
+        </div>
+      </div>
+      <figure class="app-shot">
+        <picture>
+          <source srcset="img/app-forecast.webp" type="image/webp" />
+          <img src="img/app-forecast.png" width="660" height="1434" loading="lazy" decoding="async" alt="The Bowcast iPhone app's Forecast tab: 49 percent estimated chance for Hilo, labelled strong, with a 4 to 5 PM interval and a viewing direction of east." />
+        </picture>
+        <figcaption>A real reading: Hilo, 31 August.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="report" aria-labelledby="report-title">
+    <picture class="report-photo">
+      <img src="img/double-bow-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A double rainbow over green fields and a village, the fainter outer bow clearly visible." />
+    </picture>
+    <div class="wrap">
+      <h2 id="report-title">Seen one? Say so.</h2>
+      <p>After you look up, the map asks what you saw. Every report, rainbow or not, is checked against the forecast you were shown. That is how the numbers get better. Anonymous, rounded to about a kilometre, no account.</p>
+      <div class="cta"><a class="key key-signal" href="map/">Report from the map</a></div>
+      <p class="credit-inline">Photo: Coralie Meurice</p>
+    </div>
+  </section>
+
+  <section class="section support" aria-labelledby="support-title">
+    <div class="wrap support-grid">
+      <div>
+        <h2 id="support-title">Free, no ads, nothing to sign up for</h2>
+        <p>Support covers the forecast data, the hosting, and the time it takes to build.</p>
+        <p class="fine">Optional. It doesn't unlock anything.</p>
+      </div>
+      <a class="key key-plain" href="https://ko-fi.com/shamseddinalsheikh/goal?g=0" target="_blank" rel="noopener noreferrer" aria-label="Support Bowcast on Ko-fi (opens in a new tab)">Support on Ko-fi</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="mark" href="./" aria-label="Bowcast home"><span class="flaps" aria-hidden="true"><span class="flap">B</span><span class="flap">O</span><span class="flap">W</span><span class="flap">C</span><span class="flap">A</span><span class="flap">S</span><span class="flap">T</span></span></a>
+        <p>Estimates come from ensemble weather forecasts and rainbow geometry. They are not calibrated probabilities, and a forecast of the ingredients does not confirm a visible rainbow.</p>
+      </div>
+      <nav aria-label="Product">
+        <a href="map/">Map</a><a href="now/">Now</a><a href="rainbow-forecast/">Cities</a><a href="https://apps.apple.com/app/bowcast-rainbow-forecast/id6805224715" rel="noopener">iPhone app</a>
+      </nav>
+      <nav aria-label="More">
+        <a href="science/">Science</a><a href="press/">Press</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>No trackers. No accounts. Photos from Unsplash: Zdeněk Macháček, Austin Schmid, Coralie Meurice.</span>
+      <span>bowcast.app</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { flapChars, flapWide, band, lookNow, runFlaps, esc } from './flap.js';
+  import { FORECAST_INTERVAL_SCHEMA_VERSION } from './core/forecast-time.js';
+
+  // Station clock, UTC, minute resolution.
+  const clock = document.getElementById('clock');
+  const setClock = (animate) => {
+    const t = new Date().toISOString().slice(11, 16);
+    clock.innerHTML = flapChars(t);
+    if (animate) runFlaps(clock, { step: 50 });
+  };
+  setClock(false);
+  setTimeout(function tick() { setClock(true); setTimeout(tick, 60000); }, 60000 - (Date.now() % 60000));
+
+  const local24 = (tz) => {
+    try { return new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); }
+    catch (_) { return '--:--'; }
+  };
+  const pct = (v) => `${String(Math.round(v)).padStart(2, ' ')}%`;
+
+  const rowHtml = (c) => {
+    const isProb = !!c.nowIsProb;
+    const value = Math.round(c.headline ?? 0);
+    const display = isProb ? 'chance' : 'score';
+    const level = band(value, display);
+    const now = isProb ? pct(value) : String(value).padStart(3, ' ');
+    const country = [c.region, c.country].filter(Boolean).join(', ');
+    // `soon` is the best hour still to come today; `peakHour` can already be
+    // behind the reader, so it never fills the Later column.
+    const soon = c.soon && c.soon.value > 0 ? c.soon : null;
+    const laterTxt = soon ? `${Math.round(soon.value)}${soon.prob != null ? '%' : ''} ${soon.label}` : 'None today';
+    const look = lookNow(c.lat, c.lon);
+    const said = `${c.name}${country ? `, ${country}` : ''}: ${isProb ? `${value}% chance` : `conditions score ${value} of 100`} now, ${level}. Later: ${laterTxt}. ${look.words}.`;
+    return `<li class="row">
+      <span class="sr-only">${esc(said)}</span>
+      <span class="local">${flapChars(local24(c.tz))}</span>
+      <span class="place">${flapWide(c.name)}<span class="country" aria-hidden="true">${esc(country)}</span><span class="later-line" aria-hidden="true">Later ${esc(laterTxt)}</span></span>
+      <span class="now">${flapChars(now, '', `st-${level}`)}</span>
+      <span class="later">${flapWide(laterTxt)}</span>
+      <span class="look">${flapWide(look.short, look.ok ? '' : 'dim')}</span>
+    </li>`;
+  };
+
+  (async () => {
+    const rows = document.getElementById('rows');
+    const note = document.getElementById('board-note');
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      const res = await fetch('api/now', { signal: controller.signal }).finally(() => clearTimeout(timeout));
+      if (!res.ok) throw new Error('unavailable');
+      const data = await res.json();
+      if (data.intervalSchemaVersion !== FORECAST_INTERVAL_SCHEMA_VERSION) throw new Error('old schema');
+      if (!Array.isArray(data.cities) || data.cities.length === 0) throw new Error('empty');
+      rows.innerHTML = data.cities.slice(0, 6).map(rowHtml).join('');
+      runFlaps(rows, { rowSelector: '.row' });
+      const updated = new Date(data.generatedAt || Date.now());
+      const scoreNote = data.cities.slice(0, 6).every((c) => c.nowIsProb) ? '' : ' Numbers without % are conditions scores.';
+      note.textContent = `Live, updated ${updated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.${scoreNote}`;
+    } catch (_) {
+      rows.innerHTML = `<li class="board-empty">The live board can't be reached right now. The map still works: it checks your own sky directly.</li>`;
+      note.textContent = 'Board offline.';
+    }
+  })();
+</script>
+</body>
+</html>
